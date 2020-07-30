@@ -1,5 +1,3 @@
-## GraphQL API
-
 We expose a GraphQL API for universal drug codes. This page is intended as a standalone reference guide to querying and retrieving data.
 
 ### Query Details
