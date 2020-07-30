@@ -7,10 +7,10 @@ Note: the old `v1` universal drug codes server can still be found [here](https:/
 
 ## System Overview/Design [TO COMPLETE]
 <!-- This is quite high level - A diagram may be useful -->
-* Database 
-  * [Dgraph](https://dgraph.io/docs/)
-* APIs 
-  * GraphQL served by [Apollo](https://www.apollographql.com/docs)
+* Data Service 
+  * Backend database implemented using [Dgraph](https://dgraph.io/docs/)
+  * GraphQL layer over the backend database, using [Apollo](https://www.apollographql.com/docs)
+* Legacy API 
   * REST served by [Fastify](https://www.fastify.io/)
 * Web UI 
   * [React](https://reactjs.org/docs)
