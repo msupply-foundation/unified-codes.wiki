@@ -8,4 +8,4 @@
 * Web UI 
   * [React](https://reactjs.org/docs)
 * Authentication
-  * Integration with an open ID compliant server, using JSON web tokens. Currently implemented using [Keycloak](https://www.keycloak.org/) as the authentication server (see the data-service sub-folder for the 'get-you-up-and-running' docker implementation)
+  * Integration with an open ID compliant server, using JSON web tokens. Currently implemented using [Keycloak](https://www.keycloak.org/) as the authentication server (see the [auth-service](https://github.com/openmsupply/unified-codes/tree/master/auth-service) sub-folder for the 'get-you-up-and-running' docker implementation)
