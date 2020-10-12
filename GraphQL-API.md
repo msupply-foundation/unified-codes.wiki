@@ -12,7 +12,7 @@ We expose a GraphQL API for universal drug codes. This page is intended as a sta
 ### Tips on Querying
 When building queries/testing against this API it is recommended to use a GraphQL client that does schema introspection (e.g. Insomnia/GraphiQL) for schema visibility and syntax highlighting/correction.
 
-As these are all GraphQL requests, you may specify as many or as few properties (per the schema) as you require. Note that both has_child and has_property are recursive and will need to be specified to the necessary depth as required in the query.
+As these are all GraphQL requests, you may specify as many or as few properties (per the schema) as you require. Note that both children and properties are recursive and will need to be specified to the necessary depth as required in the query.
 
 ### Examples
 Below are some sample GraphQL queries that can be executed against the API, with corresponding sample responses.
@@ -103,42 +103,42 @@ A parameterless query for entities will default to returning all medicinal produ
         code 
         description
         type
-        has_property {
+        properties {
           type
           value
         }
-        has_child {
+        children {
           # form_category
           code 
           description
           type
-          has_property {
+          properties {
             type
             value
           }
-          has_child {
+          children {
             # form
             code 
             description
             type
-            has_child {
+            children {
               # unit_of_use
               code 
               description
               type
-              has_property {
+              properties {
                 type
                 value
               }
-              has_child {
+              children {
                 # product_pack
                 code 
                 description
                 type
-                has_property {
+                properties {
                   type
                   value
-                  has_property {
+                  properties {
                     type
                     value
                   }
@@ -159,7 +159,7 @@ A parameterless query for entities will default to returning all medicinal produ
         "code": "GH89P98W",
         "description": "Paracetamol",
         "type": "medicinal_product",
-        "has_property": [
+        "properties": [
           {
             "type": "ddd",
             "value": "3g"
@@ -169,12 +169,12 @@ A parameterless query for entities will default to returning all medicinal produ
             "value": "N02BE01"
           }
         ],
-        "has_child": [
+        "children": [
           "code": null,
           "description": "Paracetamol oral",
           "type": "form_category",
-          "has_property": null,
-          "has_child": [ 
+          "properties": null,
+          "children": [ 
             [...]
           ]
         ],
@@ -183,10 +183,10 @@ A parameterless query for entities will default to returning all medicinal produ
         "code": "QFWR9789",
         "description": "Amoxicillin",
         "type": "medicinal_product",
-        "has_property": [ 
+        "properties": [ 
           [...]
         ],
-        "has_child": [ 
+        "children": [ 
           [...]
         ]
       }
