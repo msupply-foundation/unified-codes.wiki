@@ -45,18 +45,56 @@ query GetProductsByCode {
 </pre></td>
 </tr>
 <tr>
+<td>Adding interactions to an entity request will retrieve drug interaction data from rxnav.</td>
+<td><pre>
+query GetInteractionsByUC {
+  entity (code: "3692b4bf") {
+    code 
+    description
+    interactions {
+      name
+      description
+      severity
+      source
+      rxcui
+    }
+  }
+}
+</pre></td>
+<td><pre>
+{
+  "data": {
+    "entity": {
+      "code": "3692b4bf",
+      "description": "Amoxicillin 500mg capsule",
+      "interactions": [
+        {
+          "name": "Leuprolide",
+          "description": "Leuprolide may decrease the excr...[Trimmed]",
+          "severity": "N/A",
+          "source": "DrugBank",
+          "rxcui": "42375"
+        },
+        [...]
+      ]
+    }
+  }
+}
+</pre></td>
+</tr>
+<tr>
 <td>
-An optional filter parameter is available when requesting products to specify what entity types to retrieve. <br /><br />
+An optional filter parameter `type` is available when requesting products to specify what entity types to retrieve. <br /><br />
 Valid values include: 
 <pre>
+drug
+medicinal_product
 form_category 
 form
 unit_of_use
-product_pack
 </pre>
 </td>
-<td>
-<pre>
+<td><pre>
     query GetProductsByType {
       entities ( filter: { type: "form" } ) {
         code 
@@ -93,10 +131,9 @@ product_pack
 </tr>
 <tr>
 <td>
-A parameterless query for entities will default to returning all medicinal products.
+A parameterless query for entities will default to returning all drugs.
 </td>
-<td>
-<pre>
+<td><pre>
     query GetAllProducts {
       entities {
         # medicinal_product
@@ -130,27 +167,12 @@ A parameterless query for entities will default to returning all medicinal produ
                 type
                 value
               }
-              children {
-                # product_pack
-                code 
-                description
-                type
-                properties {
-                  type
-                  value
-                  properties {
-                    type
-                    value
-                  }
-                }
-              }
             }
           }
         }
       }
     }
-</pre>
-</td>
+</pre></td>
 <td><pre>
 {
   "data": {
