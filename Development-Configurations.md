@@ -1,5 +1,12 @@
 ## VS Code
 
+### .env File Setup
+Environment variables are managed via `.env` files.  
+* .debug.env (intended for local development)
+* .dist.env (intended for hosted environment)
+
+For local development, rename `.debug.env` to `.env`
+
 ### Debug Config Sample for REST API (place here: unified-codes/api/.vscode/launch.json)
 More information on debugging node.js in VSCode is available here: https://code.visualstudio.com/docs/nodejs/nodejs-debugging
 <pre>
