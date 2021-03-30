@@ -1,0 +1,33 @@
+## UCS Data Updates
+Until an Admin interface is added to the Universal Drug Codes Server, data will manually need to be uploaded to the server whenever there are code updates. These are roughly the steps that need to be followed to do so:
+* Export UCS Master Spreadsheet (https://drive.google.com/drive/folders/180OBUKH7GavVzAWinNOhPpnGmbJOHRUg) into .csv format and save (default location the importer looks at is here: `unified-codes/data/v2/products.csv`)
+* Follow the instructions [here](https://github.com/openmsupply/unified-codes) to set up and run Dgraph locally
+* Send the following GraphQL mutation to localhost:8080/admin: 
+```
+mutation {
+  export(input: {format: "rdf"}) {
+    response {
+      message
+      code
+    }
+  }
+}
+```
+* At `~/dgraph/export/` there should now be a folder named `dgraph.r<SOMENUMBER>.u<SOMENUMBER>`, inside there will be two gzipped files
+  * g01.rdf.gz
+  * g01.schema.gz
+* Copy these to the live UCS server (the schema may have some invalid predicates at the bottom specifying dgraph types, these need to be manually deleted for now)
+
+## On the Server
+* Drop the old data `curl -X POST localhost:8080/alter -d '{"drop_all": true}'`
+* Using Dgraph's [live loader](https://dgraph.io/docs/deploy/fast-data-loading/live-loader/), send the following command to update Dgraph:
+  * `dgraph live -f ./g01.rdf.gz -s ./g01.rschema`
+* Hopefully if all is good, you should get a message ending in something like the following:
+```
+Found 1 data file(s) to process
+Processing data file "./g01.rdf.gz"
+Number of TXs run            : 19
+Number of N-Quads processed  : 18020
+Time spent                   : 3.03642689s
+N-Quads processed per second : 6006
+```
