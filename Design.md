@@ -3,9 +3,7 @@
 * Data Service 
   * Backend database implemented using [Dgraph](https://dgraph.io/docs/)
   * GraphQL layer over the backend database, using [Apollo Server](https://www.apollographql.com/docs)
-* Legacy API 
-  * REST served by [Fastify](https://www.fastify.io/)
 * Web UI 
-  * [React](https://reactjs.org/docs)
+  * [React](https://reactjs.org/docs) using components based on [material-ui](https://material-ui.com/)
 * Authentication
   * Integration with an open ID compliant server, using JSON web tokens. Currently implemented using [Keycloak](https://www.keycloak.org/) as the authentication server (see the [auth-service](https://github.com/openmsupply/unified-codes/tree/master/unified-codes/tools/scripts/keycloak) sub-folder for the 'get-you-up-and-running' docker implementation)
