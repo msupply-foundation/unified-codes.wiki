@@ -21,7 +21,7 @@ mutation {
 ## On the Server
 * Drop the old data `curl -X POST localhost:8080/alter -d '{"drop_all": true}'`
 * Using Dgraph's [live loader](https://dgraph.io/docs/deploy/fast-data-loading/live-loader/), send the following command to update Dgraph:
-  * `dgraph live -f ./g01.rdf.gz -s ./g01.rschema`
+  * `dgraph live -f ./g01.rdf.gz -s ./g01.schema.gz`
 * Hopefully if all is good, you should get a message ending in something like the following:
 ```
 Found 1 data file(s) to process
