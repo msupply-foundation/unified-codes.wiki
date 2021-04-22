@@ -95,13 +95,23 @@ unit_of_use
 </pre>
 </td>
 <td><pre>
-    query GetProductsByType {
-      entities ( filter: { type: "form" } ) {
-        code 
-        description
-        type
-      }
+query GetProductsByType {
+  entities (     
+    filter: 
+    { 
+      type: "drug" 
     }
+    offset: 0,
+    first: 10
+  ) 
+  {
+    data {
+      code 
+      description
+      type
+    }
+  }
+}
 </pre></td>
 <td><pre>
 {
