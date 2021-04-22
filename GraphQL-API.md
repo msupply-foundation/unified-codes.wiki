@@ -115,27 +115,33 @@ query GetProductsByType {
 </pre></td>
 <td><pre>
 {
-  "data": {
-    "entities": [
-      {
-        "code": "AMOX0T4B",
-        "description": "Amoxicillin oral tablet"
-      },
-      {
-        "code": "P4R40T4B",
-        "description": "Paracetamol oral tablet"
-      },
-      {
-        "code": "AMOX0C4P",
-        "description": "Amoxicillin oral capsule"
-      },
-      {
-        "code": null,
-        "description": "injection"
-      }, 
-      [...]
-    ]
-  }
+    "data": {
+        "entities": {
+            "data": [
+                {
+                    "code": "c7750265",
+                    "description": "Abacavir",
+                    "type": "drug"
+                },
+                {
+                    "code": "10c9701f",
+                    "description": "Abacavir/Lamivudine",
+                    "type": "drug"
+                },
+                {
+                    "code": "33d71824",
+                    "description": "Acetazolamide",
+                    "type": "drug"
+                },
+                {
+                    "code": "7c8c2b5b",
+                    "description": "Acetic Acid",
+                    "type": "drug"
+                },
+                [...]
+            ]
+        }
+    }
 }
 </pre></td>
 </tr>
