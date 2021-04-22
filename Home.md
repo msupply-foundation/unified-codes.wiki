@@ -12,7 +12,7 @@ Note: the old `v1` universal drug codes server can still be found [here](https:/
 
 ## API Docs
 There are two APIs exposed (REST and GraphQL) which both provide access to universal codes data. See the below links for docs and sample requests. 
-  * Postman public documentation link:  https://documenter.getpostman.com/view/11696795/T1DpBxR9?version=latest
+  * Postman public documentation link:  https://documenter.getpostman.com/view/11696795/TzJveH9i
   * Postman public collection link : https://www.getpostman.com/collections/cd36b9af86a19c4f1592
 
 ## For Contributors
