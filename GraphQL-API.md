@@ -144,18 +144,46 @@ query GetProductsByType {
 A parameterless query for entities will default to returning all drugs.
 </td>
 <td><pre>
-    query GetAllProducts {
-      entities {
-        # medicinal_product
+query GetAllProducts {
+  entities (
+    filter: 
+    { }
+    offset: 0,
+    first: 10
+  )
+  {
+    data {
+    # medicinal_product
+    code 
+    description
+    type,
+    interactions {
+      name
+    }
+    properties {
+      type
+      value
+      properties {
+        type
+        value
+      }
+    }
+    children {
+      # form_category
+      code 
+      description
+      type
+      properties {
+        type
+        value
+      }
+      children {
+        # form
         code 
         description
         type
-        properties {
-          type
-          value
-        }
         children {
-          # form_category
+          # unit_of_use
           code 
           description
           type
@@ -164,15 +192,13 @@ A parameterless query for entities will default to returning all drugs.
             value
           }
           children {
-            # form
+            # product_pack
             code 
             description
             type
-            children {
-              # unit_of_use
-              code 
-              description
+            properties {
               type
+              value
               properties {
                 type
                 value
@@ -182,6 +208,9 @@ A parameterless query for entities will default to returning all drugs.
         }
       }
     }
+    }
+  }
+}
 </pre></td>
 <td><pre>
 {
