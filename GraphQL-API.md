@@ -1,20 +1,30 @@
 We expose a GraphQL API for universal drug codes. This page is intended as a standalone reference guide to querying and retrieving data.
 
-### Query Details
-* **Endpoint:** `{GraphQLHost}/graphql`
+## Query Details
+* **Endpoint:** `{GraphQLHost}/v1/graphql`
+
+There are two options available for querying our GraphQL API, GET or POST.
+
+### POST 
 * **Headers:** `Content-Type: application/json`
 * **Body:** ``{
 	"query": [GRAPHQL_QUERY]
 	"operationName": [OPERATION_NAME] 
 }``
+* Example: 
+`{"query":"query GetProductsByType {\n  entities (     \n    filter: \n    { \n      type: \"drug\"\n      orderBy: {\n        field:  \"description\",\n        descending: false\n      },\n    }\n    offset: 0,\n    first: 25\n  ) \n  {\n    data {\n      code \n      description\n      type\n    }\n  }\n}\n  ","operationName":"GetProductsByType"}`
+
+### GET
+* `{GraphQLHost}/v1/graphql?query=[GRAPHQL_QUERY]`
+* Example: https://codes.msupply.foundation:2048/v1/graphql?query={entities(filter:{type:%22drug%22}offset:0,first:25){data{code}}}
 
 
-### Tips on Querying
+## Tips on Querying
 When building queries/testing against this API it is recommended to use a GraphQL client that does schema introspection (e.g. Insomnia/GraphiQL) for schema visibility and syntax highlighting/correction.
 
 As these are all GraphQL requests, you may specify as many or as few properties (per the schema) as you require. Note that both children and properties are recursive and will need to be specified to the necessary depth as required in the query.
 
-### Examples
+## Examples
 Below are some sample GraphQL queries that can be executed against the API, with corresponding sample responses.
 
 <table>
