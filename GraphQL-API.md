@@ -16,7 +16,7 @@ There are two options available for querying our GraphQL API, GET or POST.
 
 ### GET
 * `{GraphQLHost}/v1/graphql?query=[GRAPHQL_QUERY]`
-* Example: https://codes.msupply.foundation:2048/v1/graphql?query={entities(filter:{type:%22drug%22}offset:0,first:25){data{code}}}
+* Example: https://codes.msupply.foundation:2048/v1/graphql?query={entities(filter:{type:%22drug%22}offset:0,first:25){data{code%20description}}}
 
 
 ## Tips on Querying
