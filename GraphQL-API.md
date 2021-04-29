@@ -55,17 +55,21 @@ query GetProductsByCode {
 </pre></td>
 </tr>
 <tr>
-<td>Adding interactions to an entity request will retrieve drug interaction data from rxnav.</td>
+<td>Interactions has been exposed as a separate entity. This will retrieve drug interaction data from rxnav (https://rxnav.nlm.nih.gov/api-Interaction.findDrugInteractions.html)</td>
 <td><pre>
 query GetInteractionsByUC {
-  entity (code: "3692b4bf") {
-    code 
-    description
-    interactions {
+  interactions (
+    code: "2d4f522e"
+  )
+  {
+    rxcui
+    errors { 
+      message 
+    }
+    data {
       name
       description
       severity
-      source
       rxcui
     }
   }
@@ -74,16 +78,15 @@ query GetInteractionsByUC {
 <td><pre>
 {
   "data": {
-    "entity": {
-      "code": "3692b4bf",
-      "description": "Amoxicillin 500mg capsule",
-      "interactions": [
+    "interactions": {
+      "rxcui": "1256",
+      "errors": [],
+      "data": [
         {
-          "name": "Leuprolide",
-          "description": "Leuprolide may decrease the excr...[Trimmed]",
+          "name": "Etanercept",
+          "description": "The metabolism of Azathioprine can be increased when combined with Etanercept.",
           "severity": "N/A",
-          "source": "DrugBank",
-          "rxcui": "42375"
+          "rxcui": "2462511"
         },
         [...]
       ]
