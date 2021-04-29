@@ -97,7 +97,7 @@ query GetInteractionsByUC {
 </tr>
 <tr>
 <td>
-An filter parameter is available when requesting products to filter the entity result collection. 
+A filter parameter is available when requesting products to filter the entity result collection. 
 <br />
 Both 'offset' and 'first' are mandatory fields. 
 <br />
@@ -178,6 +178,8 @@ query GetProductsByType {
 </tr>
 <td>
 A parameterless query for entities will default to returning all drugs.
+<br />
+Note that 'first' and 'offset' are mandatory
 </td>
 <td><pre>
 query GetAllProducts {
