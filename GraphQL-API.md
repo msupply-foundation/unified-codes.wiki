@@ -97,14 +97,32 @@ query GetInteractionsByUC {
 </tr>
 <tr>
 <td>
-An optional filter parameter `type` is available when requesting products to specify what entity types to retrieve. <br /><br />
-Valid values include: 
+An filter parameter is available when requesting products to filter the entity result collection. 
+<br />
+Both 'offset' and 'first' are mandatory fields. 
+<br />
+<br />
+Filter parameters available are: 
 <pre>
-drug
-medicinal_product
-form_category 
-form
-unit_of_use
+code (string)
+description (string)
+orderBy (Object)
+ - field (string)
+ - descending (bool)
+categories (string[])
+  - 'Drug'
+  - 'Consumable'
+  - 'Other'
+type (string)
+  - drug
+  - medicinal_product
+  - form_category 
+  - form
+  - unit_of_use
+match (string)
+  - 'begins' (default)
+  - 'contains'
+  - 'exact'
 </pre>
 </td>
 <td><pre>
@@ -158,7 +176,6 @@ query GetProductsByType {
 }
 </pre></td>
 </tr>
-<tr>
 <td>
 A parameterless query for entities will default to returning all drugs.
 </td>
