@@ -23,7 +23,7 @@ Each product is defined by a combination of the following qualifiers
 ## Product External Properties ##
 Currently (as of April 2021), UCS supports the following external property types:
 - RxNav Id 
-- WHO EML for Products and Items
+- WHO EML Categories for Products and Items
 - NZULM
 - UNSPSC
 
