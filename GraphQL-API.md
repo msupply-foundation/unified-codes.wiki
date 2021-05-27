@@ -294,4 +294,79 @@ query GetAllProducts {
 }
 </pre></td>
 </tr>
+<tr>
+<td>Query that mSupply sends to UCS. For testing purposes</td>
+<td><pre>
+query GetEntitiesByName {
+  entities (
+      filter: { 
+        description: "Amo" 
+        type: "drug unit_of_use medicinal_product" 
+        orderBy: {
+          field: "description"
+          descending: false
+        }
+      },
+      offset: 0,
+      first: 25) 
+  {
+    data {
+        code,
+        description,
+        type,
+        product {
+          properties {
+            type
+            value
+          }
+        }
+        properties {
+          type
+          value
+        }
+    },
+    totalLength 
+  }
+}
+</pre></td>
+<td><pre>
+{
+  "data": {
+    "entities": {
+      "data": [
+        {
+          "code": "35fa94bf",
+          "description": "Amodiaquine Oral Tablet 153mg",
+          "type": "strength",
+          "product": {
+            "properties": [
+              {
+                "type": "code_rxnav",
+                "value": "720"
+              },
+              {
+                "type": "who_eml",
+                "value": "6.5.3.1"
+              },
+              {
+                "type": "code_unspsc",
+                "value": "51101913"
+              }
+            ]
+          },
+          "properties": [
+            {
+              "type": "who_eml",
+              "value": "6.5.3.1"
+            }
+          ]
+        },
+        [...]
+       ],
+       "totalLength": 0
+     }
+   }
+}
+</pre></td>
+</tr>
 </table>
