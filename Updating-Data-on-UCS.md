@@ -16,7 +16,13 @@ mutation {
 * At `~/dgraph/export/` there should now be a folder named `dgraph.r<SOMENUMBER>.u<SOMENUMBER>`, inside there will be two gzipped files
   * g01.rdf.gz
   * g01.schema.gz
-* Copy these to the live UCS server (the schema may have some invalid predicates at the bottom specifying dgraph types, these need to be manually deleted for now)
+* Copy these to the live UCS server (the schema may have some invalid predicates at the bottom specifying dgraph types, these need to be manually deleted for now).
+e.g: These two lines must be deleted from g01.schema:
+```
+  <dgraph.type>:[string] @index(exact) .
+  <dgraph.graphql.schema>:string .
+```
+  * The existing version of the schema and data has been saved at the root directory. In future, this is probably a better place to put them: `/var/www/unified-codes/backup`
 
 ## On the Server
 * Drop the old data `curl -X POST localhost:8080/alter -d '{"drop_all": true}'`
