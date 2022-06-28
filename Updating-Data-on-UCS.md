@@ -1,6 +1,9 @@
 ## UCS Data Updates
 Until an Admin interface is added to the Universal Drug Codes Server, data will manually need to be uploaded to the server whenever there are code updates. These are roughly the steps that need to be followed to do so:
-* Export UCS Master Spreadsheet (https://drive.google.com/drive/folders/180OBUKH7GavVzAWinNOhPpnGmbJOHRUg) into .csv format and save (default location the importer looks at is here: `unified-codes/data/v2/products.csv`)
+* Open the UCS Master Spreadsheet in Excel (https://drive.google.com/drive/folders/180OBUKH7GavVzAWinNOhPpnGmbJOHRUg) and add / edit any products as needed (note - do not remove or reuse any codes - they are live and used by 3rd party systems). 
+  * We have a SOP for product definitions and code structure available here: https://drive.google.com/drive/u/1/folders/1cVT5zjdZ8ANELeB2JfKLgXVCAn7OgiH8
+  * To generate a new, random UCS, there is a macro that can be activated by selecting a cell and using the key combo `CMD + OPT + U` on a Mac (there will be an equivalent on Windows).
+* Export spreadsheet above into .csv format and save (default location the importer looks at is here: `unified-codes/data/v2/products.csv`)
 * Follow the instructions [here](https://github.com/openmsupply/unified-codes) to set up and run Dgraph locally (under 'data-loader')
 * Send the following GraphQL mutation to localhost:8080/admin: 
 ```
