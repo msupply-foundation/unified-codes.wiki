@@ -38,4 +38,4 @@ Time spent                   : 3.03642689s
 N-Quads processed per second : 6006
 ```
 
-NB: It is also possible to directly run the data-loader on the live server with the freshly updated `.csv` file (but if there are any problems with the data it's harder to troubleshoot on the server!)
+NB: It is also possible to directly run the data-loader on the live server with the freshly updated `.csv` file (but if there are any problems with the data it's harder and more stressful to troubleshoot on the server!)
