@@ -2,7 +2,7 @@ Welcome to the unified-codes (also referred to as 'universal drug codes') wiki!
 
 This wiki is intended as a reference document/information hub for the unified-codes project (both for end-users and developers).
 Our solution is now hosted!
-- Web UI:  https://codes.msupply.foundation/v1/graphql
+- Web UI:  https://codes.msupply.foundation
 - GraphQL API: https://codes.msupply.foundation/v1/graphql
 
 If you'd like to get it up and running locally on your machine, check out our quick start guide on the main page [here](https://github.com/openmsupply/unified-codes).
